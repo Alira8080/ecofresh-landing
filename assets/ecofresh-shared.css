@@ -1,0 +1,301 @@
+/* Общие доработки: аудитория, финальный CTA, форма, мобильность */
+
+body { overflow-x: hidden; }
+
+.btn-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px 36px;
+    min-height: 52px;
+    background: #4CAF50;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(76, 175, 80, 0.4);
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    font-family: inherit;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.btn-cta-primary:hover {
+    background: #43A047;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(76, 175, 80, 0.45);
+}
+
+.btn-cta-primary--white {
+    background: #FFFFFF;
+    color: #2E7D32;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+}
+
+.btn-cta-primary--white:hover {
+    background: #F5F5F5;
+    color: #1B5E20;
+}
+
+/* Для кого */
+.audience {
+    background: #FFFFFF;
+    padding: 90px 0;
+}
+
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.audience-card {
+    background: #F5F5F5;
+    border-radius: 20px;
+    padding: 32px 28px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.audience-card:hover {
+    border-color: #4CAF50;
+    transform: translateY(-4px);
+}
+
+.audience-card .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #4CAF50;
+    margin-bottom: 12px;
+}
+
+.audience-card h3 {
+    font-size: 1.15rem;
+    color: #2E7D32;
+    margin-bottom: 10px;
+    line-height: 1.35;
+}
+
+.audience-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Финальный CTA */
+.final-cta {
+    background: linear-gradient(135deg, #4CAF50 0%, #43A047 50%, #2E7D32 100%);
+    color: #FFFFFF;
+    padding: 72px 0;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.25;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.final-cta > .container > p {
+    font-size: 1.05rem;
+    opacity: 0.92;
+    max-width: 600px;
+    margin: 0 auto 28px;
+    line-height: 1.7;
+}
+
+.final-cta-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 28px;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+}
+
+.final-cta-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.final-cta-list li::before {
+    content: '✓';
+    width: 22px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Форма — поля с подписями */
+.lead-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.lead-form .form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: inherit;
+}
+
+.lead-form .form-label span {
+    color: #4CAF50;
+}
+
+.lead-form input,
+.lead-form textarea {
+    width: 100%;
+    padding: 16px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #FFFFFF;
+    color: #333;
+    transition: border-color 0.3s;
+}
+
+.lead-form input:focus,
+.lead-form textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.lead-form .form-error {
+    display: none;
+    font-size: 0.8rem;
+    color: #C62828;
+    margin-top: 4px;
+}
+
+.lead-form .form-error.visible {
+    display: block;
+}
+
+/* Успешная отправка */
+.success-box {
+    display: none;
+    text-align: center;
+    padding: 32px 24px;
+    background: #E8F5E9;
+    border: 2px solid #4CAF50;
+    border-radius: 16px;
+    color: #2E7D32;
+    animation: successIn 0.4s ease;
+}
+
+.success-box.visible {
+    display: block;
+}
+
+.success-box .success-icon {
+    width: 56px;
+    height: 56px;
+    background: #4CAF50;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 16px;
+}
+
+.success-box h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.success-box p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+@keyframes successIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-section--light .lead-form input,
+.form-section--light .lead-form textarea {
+    background: #FFFFFF;
+}
+
+.form-section--dark .lead-form .form-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.form-section--dark .lead-form input,
+.form-section--dark .lead-form textarea {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+}
+
+.form-section--dark .lead-form input::placeholder,
+.form-section--dark .lead-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.form-section--dark .lead-form input:focus,
+.form-section--dark .lead-form textarea:focus {
+    border-color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.form-section--dark .lead-form .form-label span {
+    color: #A5D6A7;
+}
+
+.form-glass .lead-form,
+.form-wrap .lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-section--dark .success-box {
+    background: #FFFFFF;
+    color: #2E7D32;
+}
+
+.form-section--dark .success-box p {
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .audience { padding: 60px 0; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .audience-card { padding: 24px 20px; }
+    .final-cta { padding: 56px 0; }
+    .final-cta-list { flex-direction: column; align-items: center; gap: 10px; }
+    .btn-cta-primary { width: 100%; max-width: 360px; padding-left: 24px; padding-right: 24px; }
+}
+
+@media (max-width: 576px) {
+    .container { padding-left: 16px !important; padding-right: 16px !important; }
+    section { padding-left: 0; padding-right: 0; }
+}

@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/ecofresh-shared.css">
     <style>
         :root {
             --green: #4CAF50;
@@ -450,62 +451,12 @@
             margin: 0 auto;
         }
 
-        .form-wrap form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .form-wrap input {
-            padding: 16px 20px;
-            border: 1px solid rgba(255,255,255,.25);
-            background: rgba(255,255,255,.08);
-            color: var(--white);
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border-color .3s, background .3s;
-        }
-
-        .form-wrap input::placeholder { color: rgba(255,255,255,.45); }
-
-        .form-wrap input:focus {
-            outline: none;
-            border-color: var(--green);
-            background: rgba(255,255,255,.12);
-        }
-
-        .form-wrap .btn-submit {
-            padding: 16px;
-            background: var(--green);
-            color: var(--white);
-            border: none;
-            font-family: inherit;
-            font-size: .95rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            cursor: pointer;
-            transition: background .3s;
-        }
-
-        .form-wrap .btn-submit:hover { background: #66BB6A; }
-
         .form-wrap .hint {
             text-align: center;
             color: rgba(255,255,255,.6);
             font-size: .9rem;
             margin-top: 20px;
             line-height: 1.65;
-        }
-
-        .form-wrap .success {
-            display: none;
-            text-align: center;
-            padding: 28px;
-            border: 1px solid rgba(255,255,255,.2);
-            color: #A5D6A7;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
         }
 
         footer {
@@ -528,11 +479,15 @@
         }
 
         @media (max-width: 576px) {
-            section { padding: 64px 0; }
+            section { padding: 56px 0; }
+            .hero { min-height: auto; }
+            .hero h1 { font-size: 1.65rem; line-height: 1.3; }
+            .hero p { font-size: 0.95rem; line-height: 1.65; }
+            .section-title { font-size: 1.5rem; }
             .problem-row { grid-template-columns: 1fr; }
-            .solution-products { grid-template-columns: 1fr 1fr; }
+            .solution-products { grid-template-columns: 1fr; }
             .benefit-row { grid-template-columns: 1fr; }
-            .benefit-row .photo { max-width: 200px; }
+            .benefit-row .photo { max-width: 100%; }
         }
     </style>
 </head>
@@ -546,8 +501,8 @@
         <div class="hero-content">
             <span class="hero-eyebrow">Биоразлагаемая бытовая химия</span>
             <h1>Экологично и безопасно — убирайте дом без вреда для семьи и природы</h1>
-            <p>Откажитесь от токсичной химии. Наши средства на 100% биоразлагаемы и безопасны для вас, ваших детей и окружающей среды.</p>
-            <a href="#form" class="btn-elegant">Получить консультацию менеджера</a>
+            <p>EcoFresh — биоразлагаемые средства на основе растительных ферментов. Подходят для ежедневной уборки дома, где живут дети, аллергики и те, кто заботится о природе.</p>
+            <a href="#form" class="btn-cta-primary">Получить консультацию менеджера</a>
         </div>
         <div class="hero-product-card">
             <img src="assets/ecofresh-product-hero.png" alt="Упаковка EcoFresh — биоразлагаемые моющие средства" width="760" height="1013">
@@ -685,6 +640,36 @@
     </div>
 </section>
 
+<section class="audience" style="background:#FAFCF5;">
+    <div class="container">
+        <div class="section-label">Для кого</div>
+        <h2 class="section-title">Кому подойдёт EcoFresh</h2>
+        <p class="section-sub">Линейка создана для домохозяйств, где уборка должна быть эффективной, безопасной и экологичной</p>
+        <div class="audience-grid">
+            <article class="audience-card" style="background:#fff;">
+                <span class="tag">Семьи с детьми</span>
+                <h3>Родители малышей и школьников</h3>
+                <p>Мягкий состав для мытья посуды, полов и стирки — без резкого запаха химии и раздражения кожи у детей.</p>
+            </article>
+            <article class="audience-card" style="background:#fff;">
+                <span class="tag">Аллергики</span>
+                <h3>Чувствительная кожа и аллергия</h3>
+                <p>Без фосфатов, хлора и синтетических отдушек. Состав понятен и проверен дерматологами.</p>
+            </article>
+            <article class="audience-card" style="background:#fff;">
+                <span class="tag">Загородный дом</span>
+                <h3>Септик и автономная канализация</h3>
+                <p>Средства полностью разлагаются и не нарушают работу локальных очистных систем.</p>
+            </article>
+            <article class="audience-card" style="background:#fff;">
+                <span class="tag">Эко-выбор</span>
+                <h3>Забота о природе</h3>
+                <p>Биоразлагаемые компоненты и экологичная упаковка — меньше химической нагрузки на водоёмы и почву.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
 <section class="testimonials">
     <div class="container">
         <h2 class="section-title">Нас выбирают осознанные семьи</h2>
@@ -705,19 +690,47 @@
     </div>
 </section>
 
-<section class="form-section" id="form">
+<section class="final-cta">
+    <div class="container">
+        <h2>Уборка, о которой не нужно думать дважды</h2>
+        <p>Вы заботитесь о детях, аллергиях или природе — мы поможем подобрать средства, которые этому не мешают. Менеджер EcoFresh ответит на вопросы о составе и соберёт линейку под ваш ритм жизни — без обязательной покупки и сложных обещаний.</p>
+        <ul class="final-cta-list">
+            <li>Понятный состав на этикетке</li>
+            <li>Бережно к коже и экосистеме</li>
+            <li>Персональный подбор за 1 день</li>
+        </ul>
+        <a href="#form" class="btn-cta-primary btn-cta-primary--white">Получить консультацию менеджера</a>
+    </div>
+</section>
+
+<section class="form-section form-section--dark" id="form">
     <div class="container">
         <div class="section-label">Свяжитесь с нами</div>
         <h2 class="section-title">Получите консультацию менеджера</h2>
-        <p class="section-sub">Оставьте контакты — мы поможем подобрать средства</p>
+        <p class="section-sub">Заполните форму — мы поможем подобрать средства EcoFresh под ваш дом</p>
         <div class="form-wrap">
-            <form id="leadForm">
-                <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
-                <input type="text" name="contact" placeholder="Email или телефон" required>
-                <button type="submit" class="btn-submit">Получить консультацию менеджера</button>
+            <form id="leadForm" class="lead-form">
+                <div class="form-field">
+                    <label class="form-label" for="name">Ваше имя <span>*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Как к вам обращаться" required autocomplete="name">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.ru" autocomplete="email">
+                </div>
+                <div class="form-field">
+                    <label class="form-label" for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel">
+                </div>
+                <p class="form-error" id="contactError">Укажите email или телефон — без контакта мы не сможем ответить</p>
+                <button type="submit" class="btn-cta-primary" style="width:100%;">Получить консультацию менеджера</button>
             </form>
-            <p class="hint">Менеджер свяжется с вами по почте, чтобы ответить на вопросы и помочь с выбором</p>
-            <div class="success" id="successMsg">Спасибо! Ваша заявка принята — менеджер свяжется с вами в ближайшее время.</div>
+            <p class="hint form-hint">Менеджер свяжется с вами по почте, чтобы ответить на вопросы и помочь с выбором</p>
+            <div class="success-box" id="successMsg" aria-live="polite">
+                <div class="success-icon" aria-hidden="true">✓</div>
+                <h3>Заявка успешно отправлена!</h3>
+                <p>Менеджер EcoFresh свяжется с вами по почте в течение 1 рабочего дня.</p>
+            </div>
         </div>
     </div>
 </section>
@@ -726,18 +739,6 @@
     <div class="container">© 2026 EcoFresh — биоразлагаемые средства для дома</div>
 </footer>
 
-<script>
-document.getElementById('leadForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var data = {
-        name: this.name.value.trim(),
-        contact: this.contact.value.trim(),
-        date: new Date().toISOString()
-    };
-    console.log('Заявка для ручной обработки менеджером:', data);
-    this.style.display = 'none';
-    document.getElementById('successMsg').style.display = 'block';
-});
-</script>
+<script src="assets/ecofresh-shared.js"></script>
 </body>
 </html>
