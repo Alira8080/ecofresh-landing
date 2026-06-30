@@ -1,0 +1,766 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFresh — Чистота без химии</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #4CAF50;
+            --green-dark: #388E3C;
+            --green-deep: #1B5E20;
+            --white: #FFFFFF;
+            --gray: #F5F5F5;
+            --text: #1a1a1a;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', system-ui, sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        img { display: block; max-width: 100%; height: auto; }
+
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero — ultra modern */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 80px;
+            background: #0a1f0a;
+            overflow: hidden;
+        }
+
+        .hero-mesh {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 40%, rgba(76,175,80,.45) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 20%, rgba(129,199,132,.25) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 40% at 60% 80%, rgba(46,125,50,.3) 0%, transparent 50%),
+                url('assets/ecofresh-product-hero.png') center/cover no-repeat;
+            opacity: .85;
+        }
+
+        .hero-mesh::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10,31,10,.75) 0%, rgba(27,94,32,.5) 100%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-content { color: var(--white); }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 100px;
+            font-size: .8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(90deg, #81C784, #A5D6A7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            opacity: .8;
+            max-width: 480px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .btn-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 36px;
+            background: var(--green);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all .4s cubic-bezier(.4,0,.2,1);
+            box-shadow: 0 0 40px rgba(76,175,80,.4);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 60px rgba(76,175,80,.55);
+            background: #66BB6A;
+        }
+
+        .btn-glow svg { width: 18px; height: 18px; }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-visual .product-shot {
+            width: 100%;
+            max-width: 440px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,.5);
+            transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);
+            transition: transform .6s;
+        }
+
+        .hero-visual:hover .product-shot {
+            transform: perspective(1000px) rotateY(0) rotateX(0);
+        }
+
+        .hero-visual .product-shot img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+
+        .hero-float {
+            position: absolute;
+            padding: 14px 20px;
+            background: rgba(255,255,255,.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 16px;
+            color: var(--white);
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .hero-float.top { top: 10%; right: -10px; }
+        .hero-float.bottom { bottom: 15%; left: -20px; }
+
+        /* Sections */
+        section { padding: 100px 0; }
+
+        .section-label {
+            display: block;
+            text-align: center;
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #777;
+            max-width: 580px;
+            margin: 0 auto 56px;
+            font-size: 1.05rem;
+        }
+
+        /* Problem — bento */
+        .problem { background: var(--gray); }
+
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto;
+            gap: 16px;
+        }
+
+        .bento-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px 28px;
+            transition: transform .35s, box-shadow .35s;
+            border: 1px solid rgba(0,0,0,.04);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,.08);
+        }
+
+        .bento-card.wide { grid-column: span 2; }
+
+        .bento-card .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 14px;
+            background: #E8F5E9;
+            border-radius: 12px;
+            color: var(--green);
+        }
+
+        .bento-card .icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .bento-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+        .bento-card p { color: #666; font-size: .95rem; line-height: 1.6; }
+
+        .bento-image {
+            grid-column: span 2;
+            grid-row: span 2;
+            border-radius: 24px;
+            overflow: hidden;
+            min-height: 320px;
+        }
+
+        .bento-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Solution */
+        .solution-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .solution-visual {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+
+        .solution-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .solution-visual .badge {
+            position: absolute;
+            bottom: 24px; left: 24px;
+            padding: 12px 20px;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--green-deep);
+            font-size: .9rem;
+        }
+
+        .solution-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .solution-info > p {
+            color: #666;
+            margin-bottom: 32px;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .solution-list { list-style: none; }
+
+        .solution-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            font-weight: 500;
+        }
+
+        .solution-list li::before {
+            content: '✓';
+            width: 28px; height: 28px;
+            background: #E8F5E9;
+            color: var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: .85rem;
+            flex-shrink: 0;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .benefit-card {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: transform .4s;
+        }
+
+        .benefit-card:hover { transform: scale(1.02); }
+
+        .benefit-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s;
+        }
+
+        .benefit-card:hover img { transform: scale(1.08); }
+
+        .benefit-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 60%);
+        }
+
+        .benefit-card .content {
+            position: relative;
+            z-index: 1;
+            padding: 32px;
+            color: var(--white);
+        }
+
+        .benefit-card .content h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .benefit-card .content p {
+            font-size: .95rem;
+            opacity: .9;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--gray);
+        }
+
+        .testimonials-track {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .t-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .t-card::before {
+            content: '"';
+            position: absolute;
+            top: 16px; right: 24px;
+            font-size: 5rem;
+            font-weight: 800;
+            color: #E8F5E9;
+            line-height: 1;
+        }
+
+        .t-card .stars {
+            color: #FFB300;
+            letter-spacing: 4px;
+            font-size: .9rem;
+            margin-bottom: 20px;
+        }
+
+        .t-card blockquote {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .t-card .author {
+            font-weight: 700;
+            color: var(--green-deep);
+            font-size: .95rem;
+        }
+
+        /* Form */
+        .form-section {
+            background: linear-gradient(160deg, var(--green-deep), var(--green-dark));
+            color: var(--white);
+        }
+
+        .form-section .section-title { color: var(--white); }
+        .form-section .section-sub { color: rgba(255,255,255,.7); }
+
+        .form-glass {
+            max-width: 560px;
+            margin: 0 auto;
+            background: rgba(255,255,255,.1);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 32px;
+            padding: 48px 40px;
+        }
+
+        .form-glass form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-glass input {
+            padding: 18px 22px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 14px;
+            background: rgba(255,255,255,.08);
+            color: var(--white);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all .3s;
+        }
+
+        .form-glass input::placeholder { color: rgba(255,255,255,.5); }
+
+        .form-glass input:focus {
+            outline: none;
+            border-color: rgba(255,255,255,.5);
+            background: rgba(255,255,255,.15);
+        }
+
+        .form-glass .btn-submit {
+            padding: 18px;
+            background: var(--white);
+            color: var(--green-deep);
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .form-glass .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0,0,0,.2);
+        }
+
+        .form-glass .hint {
+            text-align: center;
+            font-size: .9rem;
+            opacity: .75;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        .form-glass .success {
+            display: none;
+            text-align: center;
+            padding: 24px;
+            background: rgba(255,255,255,.15);
+            border-radius: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #0a1f0a;
+            color: rgba(255,255,255,.6);
+            text-align: center;
+            padding: 36px 0;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero p { margin-left: auto; margin-right: auto; }
+            .hero-visual .product-shot { transform: none; max-width: 360px; margin: 0 auto; }
+            .hero-float { display: none; }
+            .bento { grid-template-columns: 1fr 1fr; }
+            .bento-card.wide, .bento-image { grid-column: span 2; }
+            .bento-image { grid-row: auto; min-height: 240px; }
+            .solution-split { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .testimonials-track { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 576px) {
+            section { padding: 64px 0; }
+            .bento { grid-template-columns: 1fr; }
+            .bento-card.wide, .bento-image { grid-column: span 1; }
+            .form-glass { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-tag">Биоразлагаемые средства</span>
+            <h1>Экологично и безопасно — <em>убирайте дом</em> без вреда для семьи и природы</h1>
+            <p>Мы создали линейку средств, которые не уступают химии в эффективности, но безопасны для вас, детей и планеты.</p>
+            <a href="#form" class="btn-glow">
+                Получить консультацию менеджера
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+        </div>
+        <div class="hero-visual">
+            <div class="product-shot">
+                <img src="assets/ecofresh-product-hero.png" alt="Упаковка EcoFresh на фоне зелени" width="900" height="1200">
+            </div>
+            <div class="hero-float top">100% биоразлагаемо</div>
+            <div class="hero-float bottom">28 дней — полное разложение</div>
+        </div>
+    </div>
+</section>
+
+<section class="problem">
+    <div class="container">
+        <span class="section-label">Проблема</span>
+        <h2 class="section-title">Почему обычная химия — это риск?</h2>
+        <p class="section-sub">Каждый день мы подвергаем семью и природу воздействию агрессивных веществ</p>
+        <div class="bento">
+            <div class="bento-card">
+                <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+                <h3>Аллергии</h3>
+                <p>Фосфаты и хлор провоцируют аллергию и раздражение дыхательных путей</p>
+            </div>
+            <div class="bento-card">
+                <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m22 17-3-3"/><path d="m7 7 3 3"/></svg></div>
+                <h3>Токсичный воздух</h3>
+                <p>Испарения остаются в квартире долго после уборки</p>
+            </div>
+            <div class="bento-image">
+                <img src="assets/ecofresh-problem-chemicals.png" alt="Опасность бытовой химии" width="800" height="600">
+            </div>
+            <div class="bento-card wide">
+                <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-5-7-13-7-13S5 10 5 15a7 7 0 0 0 7 7z"/></svg></div>
+                <h3>Загрязнение водоёмов</h3>
+                <p>Стоки бытовой химии отравляют реки — очистные сооружения не справляются с синтетическими соединениями</p>
+            </div>
+            <div class="bento-card">
+                <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg></div>
+                <h3>Пластик</h3>
+                <p>Упаковка разлагается десятилетиями в экосистеме</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="solution">
+    <div class="container">
+        <span class="section-label">Решение</span>
+        <h2 class="section-title">Что предлагает EcoFresh?</h2>
+        <div class="solution-split">
+            <div class="solution-visual">
+                <img src="assets/ecofresh-product-hero.png" alt="Линейка EcoFresh" width="800" height="800">
+                <span class="badge">4 продукта · 1 философия</span>
+            </div>
+            <div class="solution-info">
+                <h3>Растительная формула без компромиссов</h3>
+                <p>В основе средств — ферменты и ПАВ из кукурузы, кокоса и цитрусовых. Они расщепляют жир и грязь на молекулярном уровне так же эффективно, как синтетика, но без токсичных последствий.</p>
+                <ul class="solution-list">
+                    <li>100% биоразлагаемые компоненты</li>
+                    <li>Дерматологически одобрено для детской кожи</li>
+                    <li>Не нарушают работу септиков</li>
+                    <li>Картонная упаковка из переработанного сырья</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="benefits">
+    <div class="container">
+        <span class="section-label">Преимущества</span>
+        <h2 class="section-title">4 причины выбрать EcoFresh</h2>
+        <p class="section-sub">Каждое преимущество подтверждено составом и реальным опытом пользователей</p>
+        <div class="benefits-grid">
+            <article class="benefit-card">
+                <img src="assets/ecofresh-product-hero.png" alt="Экологичные средства" width="600" height="400">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h3>Полностью экологичные</h3>
+                    <p>Состав разлагается микроорганизмами за 28 дней, не накапливаясь в почве и воде.</p>
+                </div>
+            </article>
+            <article class="benefit-card">
+                <img src="assets/ecofresh-product-hero.png" alt="Безопасно для семьи" width="600" height="400">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h3>Безопасны для семьи</h3>
+                    <p>Без хлора, фосфатов и синтетических отдушек. Идеально для аллергиков и малышей.</p>
+                </div>
+            </article>
+            <article class="benefit-card">
+                <img src="assets/ecofresh-product-hero.png" alt="Эффективная очистка" width="600" height="400">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h3>Эффективно очищают</h3>
+                    <p>Растительные ферменты справляются с жиром, пятнами и налётом не хуже традиционной химии.</p>
+                </div>
+            </article>
+            <article class="benefit-card">
+                <img src="assets/ecofresh-product-hero.png" alt="Быстрое разложение" width="600" height="400">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h3>Быстро разлагаются</h3>
+                    <p>Безопасны для септиков и водоёмов — полная деградация за 4 недели в природной среде.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <div class="container">
+        <h2 class="section-title">Отзывы первых покупателей</h2>
+        <div class="testimonials-track">
+            <div class="t-card">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <blockquote>«Средство для стёкол просто космос! Никаких разводов и химического запаха. Окна теперь мою без перчаток — кожа перестала сохнуть».</blockquote>
+                <p class="author">— Светлана, 37 лет</p>
+            </div>
+            <div class="t-card">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <blockquote>«Купили для мытья посуды — супруга сомневалась, а теперь только EcoFresh. Жир смывает отлично, рукам мягко, и бутылки сдаём на переработку».</blockquote>
+                <p class="author">— Дмитрий, 45 лет</p>
+            </div>
+            <div class="t-card">
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <blockquote>«Очень рада, что появилась достойная эко-альтернатива. У ребёнка пропали красные пятна после уборки. Состав полностью прозрачный».</blockquote>
+                <p class="author">— Ольга, 28 лет</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="form-section" id="form">
+    <div class="container">
+        <span class="section-label" style="color:#A5D6A7">Контакты</span>
+        <h2 class="section-title">Получите консультацию менеджера</h2>
+        <p class="section-sub">Расскажем о линейке и поможем подобрать средства</p>
+        <div class="form-glass">
+            <form id="leadForm">
+                <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+                <input type="text" name="contact" placeholder="Email или телефон" required>
+                <button type="submit" class="btn-submit">Получить консультацию менеджера</button>
+            </form>
+            <p class="hint">Менеджер свяжется с вами по почте, чтобы ответить на вопросы и помочь с выбором</p>
+            <div class="success" id="successMsg">Спасибо! Ваша заявка принята — менеджер свяжется с вами в ближайшее время.</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">© 2026 EcoFresh — Натуральные средства для чистого дома</div>
+</footer>
+
+<script>
+document.getElementById('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {
+        name: this.name.value.trim(),
+        contact: this.contact.value.trim(),
+        date: new Date().toISOString()
+    };
+    console.log('Заявка для ручной обработки менеджером:', data);
+    this.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+});
+</script>
+</body>
+</html>
